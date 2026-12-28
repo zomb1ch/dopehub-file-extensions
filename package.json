@@ -1,0 +1,13 @@
+{
+  "name": "dopehub-module-file-extensions",
+  "scripts": {
+    "pack": "node scripts/pack.mjs"
+  },
+  "private": true,
+  "description": "Расширения файлов — обратимый твик Windows для DopeHub",
+  "version": "1.0.0",
+  "type": "module",
+  "devDependencies": {
+    "fflate": "0.8.2"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "com.dopehub.file-extensions",
+  "name": "Расширения файлов",
+  "version": "1.0.0",
+  "kind": "tweak",
+  "summary": "Показывает расширения файлов (.exe, .pdf, .txt) в Проводнике Windows. Обратимый твик без прав администратора.",
+  "description": "Пример модуля вида tweak: отдельный скрипт кастомизации Windows. Команда apply включает отображение расширений в Проводнике, команда revert возвращает прежнее значение. Модуль запоминает исходную настройку в своей папке данных, поэтому отмена безопасна. Изменение касается только текущего пользователя (HKCU) и не требует прав администратора.",
+  "author": "DopeHub",
+  "category": "Кастомизация Windows",
+  "icon": "eye",
+  "accent": "#F6B44B",
+  "repo": "zomb1ch/dopehub-file-extensions",
+  "homepage": "https://github.com/zomb1ch/dopehub-file-extensions",
+  "license": "MIT",
+  "minHubVersion": "0.2.0",
+  "timeoutMs": 30000,
+  "permissions": ["registry-hkcu"],
+  "apply": {
+    "command": "powershell.exe",
+    "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/apply.ps1"],
+    "elevation": "none"
+  },
+  "revert": {
+    "command": "powershell.exe",
+    "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/revert.ps1"],
+    "elevation": "none"
+  }
+}
